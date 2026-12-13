@@ -1,0 +1,22 @@
+name: Build ONYX IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip kit
+        run: unzip -o ONYX-kit.zip
+      - name: Build
+        run: |
+          cd ONYX
+          chmod +x build.sh
+          WQ_SKIP_PREFLIGHT=1 ./build.sh
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ONYX-ipa
+          path: ONYX/ONYX.ipa
