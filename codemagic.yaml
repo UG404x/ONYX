@@ -1,0 +1,18 @@
+workflows:
+  onyx-ipa:
+    name: Build ONYX IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Unzip ONYX kit
+        script: |
+          unzip -o ONYX-kit.zip
+      - name: Run build.sh
+        script: |
+          cd ONYX
+          chmod +x build.sh
+          WQ_SKIP_PREFLIGHT=1 ./build.sh
+    artifacts:
+      - ONYX/ONYX.ipa
